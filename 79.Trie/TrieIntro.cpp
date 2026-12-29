@@ -49,8 +49,30 @@ class Trie{
     void insertWord(string word){
         insertUtil(root,word);
     }
+    bool searchUtil(TrieNode* root,string word){
+        //Base Case
+        if(word.length()==0){
+            return root->isTerminal;
+        }
+        int index=word[0]-'A';
+        TrieNode* child;
+
+        //Present
+        if(root->children[index]!=NULL){
+            child=root->children[index];
+        }
+        else{
+            return false;
+        }
+        //RECURSION
+        return searchUtil(child,word.substr(1));
+    }
+    bool searchWord(string word){
+        return searchUtil(root,word);
+    }
 };
 int main(){
     Trie *t=new Trie();
-    t->insertWord("abcd");
+    t->insertWord("ABCD");
+    cout<<"Present or Not :"<<t->searchWord("abcd")<<endl;
 }
