@@ -40,7 +40,7 @@ class Trie{
         else{
             //Absent
             child=new TrieNode(word[0]);
-            child=root->children[index];
+            root->children[index]=child;
         }
 
         //Recursion
@@ -74,5 +74,9 @@ class Trie{
 int main(){
     Trie *t=new Trie();
     t->insertWord("ABCD");
-    cout<<"Present or Not :"<<t->searchWord("abcd")<<endl;
+    t->insertWord("ARM");
+    t->insertWord("TIME");
+    t->insertWord("DO");
+    cout<<"Present or Not : "<<t->searchWord("TIME")<<endl;
+    cout<<"Present or Not : "<<t->searchWord("TIM")<<endl;
 }
